@@ -98,7 +98,7 @@ When you're ready for the real thing, fill in your profile, region and stack nam
 
 The lists also come over HTTP. `HttpGetMovies`, `HttpGetAuthors` and `HttpGetReviews` sit behind an API Gateway HTTP API at `GET /movies`, `GET /authors` and `GET /reviews`, taking `query`, `offset` and `limit` (or `movieId` and `authorId`) from the query string. They answer `200` with the page, or `400` with problem details when the request doesn't add up. The deployed stack prints the URL as `ApiUrl`.
 
-Direct invocations are guarded by AWS IAM, and the HTTP routes are open until you say otherwise. Want bearer tokens? Add a JWT authorizer to the HTTP API. Either way, the bouncer stands outside the door, not inside your code.
+Direct invocations are guarded by AWS IAM. The HTTP routes are open until you say otherwise, but throttled to 50 requests a second with bursts of 100, so a keen caller can't run up your bill. Want bearer tokens? Add a [JWT authorizer](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) to the HTTP API. Either way, the bouncer stands outside the door, not inside your code.
 
 ## What's inside
 
