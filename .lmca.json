@@ -1,0 +1,9 @@
+{
+  "$comment": "The template release and options this solution was made with. The upgrade guide uses them to show what changed in the template since: https://leanmeanclean.dev/lambda/guides/upgrade/",
+  "template": "lmca-lambda",
+  "version": "0.0.0-local",
+  "options": {
+    "name": "CleanLambdaFunction",
+    "authorName": "Stephen Walsh"
+  }
+}
