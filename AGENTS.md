@@ -130,6 +130,7 @@ These are for this Lambda function's presentation layer. The other templates hav
 | `api-conventions` | Name a function, shape its request or response, or decide how a failure reaches the caller |
 | `json-serialization` | Add a request or response type, or change how JSON looks |
 | `presentation-integration-tests` | Write a test that calls the handler |
+| `security-defaults` | Add an HTTP route, change throttling or access, or check what the function does to stay safe |
 | `lambda-emulator` | Invoke the function by hand as Lambda would |
 <!--#if (false) -->
 

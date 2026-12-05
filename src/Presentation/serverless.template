@@ -2,6 +2,14 @@
   "AWSTemplateFormatVersion": "2010-09-09",
   "Transform": "AWS::Serverless-2016-10-31",
   "Description": "The movie reviews functions: one container image, with a Lambda function for each handler method.",
+  "Globals": {
+    "HttpApi": {
+      "DefaultRouteSettings": {
+        "ThrottlingRateLimit": 50,
+        "ThrottlingBurstLimit": 100
+      }
+    }
+  },
   "Resources": {
     "GetMovies": {
       "Type": "AWS::Serverless::Function",
