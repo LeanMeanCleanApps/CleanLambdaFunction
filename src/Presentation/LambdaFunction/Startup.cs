@@ -1,6 +1,5 @@
 namespace CleanLambdaFunction.Presentation.LambdaFunction;
 
-using System.Reflection;
 using Amazon.Lambda.Annotations;
 using Application;
 using Application.Common.Telemetry;
@@ -66,7 +65,8 @@ public class Startup(IEnumerable<KeyValuePair<string, string?>> settings)
         #region Telemetry
 
         var assembly = typeof(Startup).Assembly;
-        var telemetry = TelemetrySettings.FromConfiguration(builder.Configuration, builder.Environment.EnvironmentName, assembly);
+        var version = VersionInfo.FromAssembly(assembly);
+        var telemetry = TelemetrySettings.FromConfiguration(builder.Configuration, builder.Environment.EnvironmentName, version);
 
         // The generated classes build two service providers from these services, one for the functions and one for
         // the host. The providers are built here, once, so both share them and nothing is exported twice.
@@ -109,10 +109,10 @@ public class Startup(IEnumerable<KeyValuePair<string, string?>> settings)
                 .Enrich.WithProperty("ApplicationName", ApplicationName)
                 .Enrich.WithProperty(
                     "AssemblyVersion",
-                    assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version)
+                    version.FileVersion)
                 .Enrich.WithProperty(
                     "AssemblyInformationalVersion",
-                    assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion)
+                    version.InformationalVersion)
                 .WriteTo.Console(new RenderedCompactJsonFormatter())
                 .ReadFrom.Configuration(configuration);
 
@@ -136,7 +136,7 @@ public class Startup(IEnumerable<KeyValuePair<string, string?>> settings)
         _ = builder.Services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Scoped);
         _ = builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("MovieReviews") ?? DefaultConnectionString);
         _ = builder.Services.AddApplication();
-        _ = builder.Services.AddSingleton(VersionInfo.FromAssembly(typeof(Startup).Assembly));
+        _ = builder.Services.AddSingleton(version);
 
         #endregion Services
 
