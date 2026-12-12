@@ -2,3 +2,7 @@
 # public.ecr.aws/lambda/dotnet. The emulator only runs when the image is started locally, never
 # in AWS Lambda, and the fix is waiting on AWS to rebuild the base image. Remove once it has.
 CVE-2026-111943 exp:2026-12-31
+
+# AWS Lambda ignores Docker HEALTHCHECK, and the function has no endpoint to probe: it's invoked,
+# it isn't a server. This one has no expiry because it never applies.
+DS-0026
