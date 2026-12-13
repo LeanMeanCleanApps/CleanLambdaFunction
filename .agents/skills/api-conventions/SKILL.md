@@ -1,6 +1,6 @@
 ---
 name: api-conventions
-description: The conventions for this Lambda function's contract - function names, one request record in and one response record out, offset paging with NextOffset, errors as Lambda function errors, the HTTP API routes and their problem details, and what is left to API Gateway or IAM. Use when naming a function, shaping its request or response, or deciding how a failure reaches the caller.
+description: "Use when naming a function, shaping its request or response record, paging with NextOffset, or deciding how a failure is reported."
 metadata:
   scope: presentation
 ---

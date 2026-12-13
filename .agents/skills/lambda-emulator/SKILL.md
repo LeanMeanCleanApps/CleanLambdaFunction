@@ -1,6 +1,6 @@
 ---
 name: lambda-emulator
-description: How to try the function by hand with the Lambda runtime interface emulator in the AWS base image - docker compose, invoking with curl, choosing another function, sending an API Gateway HTTP API event, and reading errors. Use when you want to call the function as Lambda would, without deploying it.
+description: "Use when invoking the function by hand with the Lambda runtime interface emulator in Docker Compose, directly or as an HTTP event."
 metadata:
   scope: presentation
 ---

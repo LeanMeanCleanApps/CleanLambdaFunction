@@ -1,6 +1,6 @@
 ---
 name: presentation-integration-tests
-description: How this Lambda function is tested end to end - calling Handler methods with a TestLambdaContext, services from Startup with a private in-memory database per test class, the generated handler classes, the HTTP API functions, and asserting exceptions. Use when writing or fixing a test in tests/Presentation.Tests.Integration.
+description: "Use whenever a function is added or changed: end-to-end tests that call Handler methods with a TestLambdaContext."
 metadata:
   scope: presentation
 ---

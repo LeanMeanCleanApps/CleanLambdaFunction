@@ -1,6 +1,6 @@
 ---
 name: security-defaults
-description: What this Lambda function does to be safe by default - IAM on direct invocations, throttling on the public HTTP API routes, and where an authorizer would go. Use when adding an HTTP route, changing throttling or access, or asked whether the function is safe to deploy.
+description: "Use when adding an HTTP route, changing throttling or IAM access, or checking what this Lambda function does to stay safe."
 metadata:
   scope: presentation
 ---
