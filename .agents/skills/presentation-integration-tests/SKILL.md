@@ -37,25 +37,14 @@ There are two ways in, and tests use whichever the case needs:
 
 ## Example
 
-```csharp
-// tests/Presentation.Tests.Integration/HandlerTests.cs
-private readonly Handler handler = CreateHandler(new()
-{
-    ["ConnectionStrings:MovieReviews"] = InMemoryDatabase(),
-    ["Database:SeedSampleData"] = "true"
-});
-private readonly TestLambdaContext context = new() { RemainingTime = TimeSpan.FromSeconds(30) };
+Pattern first: each test calls a handler method directly with a request and a `TestLambdaContext`, and checks the result or the exception it throws.
 
-[Fact]
-public async Task GetMovies_ShouldThrow_WhenLimitIsNotValid()
-{
-    // Act
-    var exception = await Should.ThrowAsync<ValidationException>(() => this.handler.GetMovies(new ListRequest { Limit = 0 }, this.context));
+The paths below are in the sample movies, authors and reviews. Once you've replaced those with your own, copy the nearest file of yours that does the same job.
 
-    // Assert
-    exception.Errors.ShouldContain(e => e.PropertyName == "Limit" && e.ErrorMessage == "A limit must be between 1 and 50.");
-}
-```
+| What | Where |
+| --- | --- |
+| A handler built for tests, and a validation failure | `CreateHandler` and `GetMovies_ShouldThrow_WhenLimitIsNotValid` in `tests/Presentation.Tests.Integration/HandlerTests.cs` |
+| Calls through the HTTP API events | `tests/Presentation.Tests.Integration/HttpApiTests.cs` |
 
 ## Don't
 
