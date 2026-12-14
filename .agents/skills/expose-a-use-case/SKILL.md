@@ -25,7 +25,7 @@ Functions contain no logic. Validation, not-found and everything else happen in 
 4. Add the method to `Handler` with `[LambdaFunction(ResourceName = "<Method>", PackageType = LambdaPackageType.Image, MemorySize = 256, Timeout = 30)]`. Wrap the body in `this.Invoke(request, context, ...)`, so the invocation is traced and its metrics are flushed, and send through `this.Send(..., context)`. Never resolve services or create tokens yourself.
 5. Add every new request and response type to `LambdaFunctionJsonSerializerContext` with `[JsonSerializable(typeof(...))]` (`json-serialization`).
 6. Document the method: `<summary>` with what it returns and in what order, `<param>` for the request and the context, and `<returns>`.
-7. Test it through the handler in `tests/Presentation.Tests.Integration/HandlerTests.cs` (`presentation-integration-tests`). Cover each success and each validation or not-found failure (`test-design`).
+7. Test it through the handler in `tests/Presentation.Tests.Integration/HandlerTests.cs` (`presentation-integration-tests`). Cover each success and each validation or not-found failure (`testing`).
 8. For an HTTP route, add the `Http<Method>` method as described above, and test it in `tests/Presentation.Tests.Integration/HttpApiTests.cs` for the success, each `400`, and once through the generated class with an `APIGatewayHttpApiV2ProxyRequest`.
 9. Build, and commit the function the build adds to `src/Presentation/serverless.template`. It deploys as its own Lambda function from the same image, with the handler string `Presentation::CleanLambdaFunction.Presentation.LambdaFunction.Handler_<Method>_Generated::<Method>`. Mention it in `docs/RUN.md`.
 
