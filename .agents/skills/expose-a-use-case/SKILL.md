@@ -1,6 +1,6 @@
 ---
 name: expose-a-use-case
-description: How to put an Application use case on a Lambda function - a [LambdaFunction] method on Handler that sends the request through Mediator with a cancellation token from the remaining time, request and response records, the Mapperly mapper, the source-generated serializer context, the generated CloudFormation template and tests. Use when adding or changing a function in this Lambda template.
+description: "Use when adding or changing a function: putting a use case on a [LambdaFunction] method with request and response records."
 metadata:
   scope: presentation
 ---

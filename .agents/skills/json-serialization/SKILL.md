@@ -1,6 +1,6 @@
 ---
 name: json-serialization
-description: How this Lambda function reads and writes JSON - the assembly-level LambdaFunctionJsonSerializer with camelCase names, the source-generated LambdaFunctionJsonSerializerContext, which types it must list, and how JSON is shaped. Use when adding a request or response type, changing how JSON looks, or when a value serialises differently than expected.
+description: "Use when adding a request or response type, or changing how JSON looks: LambdaFunctionJsonSerializerContext and camelCase."
 metadata:
   scope: presentation
 ---
