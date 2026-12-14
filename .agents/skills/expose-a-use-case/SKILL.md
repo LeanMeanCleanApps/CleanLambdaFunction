@@ -31,24 +31,14 @@ Functions contain no logic. Validation, not-found and everything else happen in 
 
 ## Example
 
-```csharp
-// src/Presentation/LambdaFunction/LambdaFunction.cs
-[LambdaFunction(ResourceName = "GetAuthors", PackageType = LambdaPackageType.Image, MemorySize = 256, Timeout = 30)]
-public async Task<Page<Author>> GetAuthors(ListRequest request, ILambdaContext context)
-{
-    return await this.Invoke(request, context, async () =>
-    {
-        var page = await this.Send(new GetAuthorsQuery
-        {
-            Query = request.Query,
-            Offset = request.Offset,
-            Limit = request.Limit
-        }, context);
+Pattern first: a function is a method that takes the request model and the `ILambdaContext`, and inside `this.Invoke(...)` sends one command or query and returns the result. It has no logic of its own.
 
-        return ToPage(page, this.mapper.ToPresentation);
-    });
-}
-```
+The paths below are in the sample movies, authors and reviews. Once you've replaced those with your own, copy the nearest file of yours that does the same job.
+
+| What | Where |
+| --- | --- |
+| A paged list | `GetAuthors` in `src/Presentation/LambdaFunction/LambdaFunction.cs` |
+| Reads, creates, updates and deletes | The other methods in the same file |
 
 ## Don't
 
